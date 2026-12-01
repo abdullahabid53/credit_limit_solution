@@ -195,6 +195,14 @@
 												<a class="sb-menu-item mx-4 {if $atmenu == 'sipassignments'}active-sb-menu{/if}"
 													href="A2B_entity_sip_package_assignment.php?atmenu=sipassignments&section=1">{php} echo gettext("SIP Assignments");{/php}</a>
 											</li>
+											<li class="">
+												<a class="sb-menu-item mx-4 {if $atmenu == 'portnumbers'}active-sb-menu{/if}"
+													href="A2B_entity_port_numbers.php?atmenu=portnumbers&section=1">{php} echo gettext("Port Numbers");{/php}</a>
+											</li>
+											<li class="">
+												<a class="sb-menu-item mx-4 {if $atmenu == 'portnumbersimport'}active-sb-menu{/if}"
+													href="CC_portnumbers_import.php?atmenu=portnumbersimport&section=1">{php} echo gettext("Port Numbers Import");{/php}</a>
+											</li>
 											</ul>
 									</li>
 								</ul>
