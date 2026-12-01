@@ -59,6 +59,17 @@ $HD_Form->FG_ADDITION = true;
 $HD_Form->FG_EDITION = true;
 $HD_Form->FG_DELETION = true;
 
+/* SIP Package Assignments shortcut — mirrors the card/contract list's own
+ * "SIP Package Assignments" button (FG_var_card.inc), but filtered to this
+ * customer's account-level assignments instead of a contract's. Opens the
+ * generic assignment list already filtered, where add/edit/delete all work
+ * the same way they do for contract-level assignments. "id" is the first
+ * viewed field (FieldViewElement below), so it is |col0|. */
+$HD_Form->FG_OTHER_BUTTON1      = true;
+$HD_Form->FG_OTHER_BUTTON1_LINK = "A2B_entity_sip_package_assignment.php?filter_account_id=|col0|";
+$HD_Form->FG_OTHER_BUTTON1_IMG  = Images_Path . "/link.png";
+$HD_Form->FG_OTHER_BUTTON1_ALT  = gettext("SIP Package Assignments");
+
 /* FIELD DEFINITIONS - EXACT PATTERN FROM WORKING CODE */
 
 // Name - Required field with proper validation

@@ -39,6 +39,15 @@ $HD_Form->CV_DISPLAY_FILTER_ABOVE_TABLE     = false;
 
 $HD_Form->FG_LIST_ADDING_BUTTON1      = true;
 $HD_Form->FG_LIST_ADDING_BUTTON_LINK1 = "A2B_entity_sip_package_assignment.php?form_action=ask-add&effective_date=".date('Y-m-d');
+/* Reached via a contract/account "SIP Package Assignments" shortcut (card list,
+ * customer list, card_info.php) — carry the same filter into the Add form so it
+ * opens pre-filled at the right level/id instead of making the user re-select
+ * Contract/Account and retype the id they just filtered by. */
+if ($contract_filter > 0) {
+    $HD_Form->FG_LIST_ADDING_BUTTON_LINK1 .= "&assignment_level=contract&contract_id=$contract_filter";
+} elseif ($account_filter > 0) {
+    $HD_Form->FG_LIST_ADDING_BUTTON_LINK1 .= "&assignment_level=account&account_id=$account_filter";
+}
 $HD_Form->FG_LIST_ADDING_BUTTON_ALT1  = $HD_Form->FG_LIST_ADDING_BUTTON_MSG1 = gettext("Add Assignment");
 
 $HD_Form->FG_ADDITION = true;
